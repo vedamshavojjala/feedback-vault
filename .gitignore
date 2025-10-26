@@ -12,4 +12,14 @@ yarn-error.log*
 # Optional: OS files
 .DS_Store
 Thumbs.db
-.env 
+ # Ignore environment variables
+.env
+
+# Ignore node dependencies
+node_modules/
+
+# Ignore logs
+*.log
+
+# Ignore system files
+.DS_Store
