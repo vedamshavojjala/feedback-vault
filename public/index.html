@@ -3,28 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Feedback Vault</title>
+  <title>Submit Feedback - Feedback Vault</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <h1>Feedback Vault</h1>
-    <form id="feedbackForm">
-      <label for="name">Name:</label>
-      <input type="text" id="name" name="name" required>
+  <header id="navbar"></header>
 
-      <label for="email">Email:</label>
-      <input type="email" id="email" name="email" required>
+  <main class="main-content">
+    <div class="form-page-container">
+      <div class="card card-hover">
+        <div class="page-header" style="justify-content: center; text-align: center; margin-bottom: 1.5rem;">
+          <div>
+            <h1 class="page-title">Submit Feedback</h1>
+            <p class="page-subtitle">We value your insights and ideas. Help us improve!</p>
+          </div>
+        </div>
 
-      <label for="feedback">Feedback:</label>
-      <textarea id="feedback" name="feedback" rows="4" required></textarea>
+        <div id="userNotice" style="display: none;" class="user-notice">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="userNoticeText"></span>
+        </div>
 
-      <button type="submit">Submit</button>
-    </form>
+        <div id="statusAlert" style="display: none;" class="alert" role="alert"></div>
 
-    <p id="status"></p>
-  </div>
+        <form id="feedbackForm" novalidate>
+          <div class="form-group">
+            <label for="name" class="form-label">Your Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              class="form-control"
+              placeholder="e.g. Jane Doe"
+              required
+              minlength="2"
+              autocomplete="name"
+            >
+            <div class="field-error-msg">Please enter your name.</div>
+          </div>
 
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-control"
+              placeholder="jane@example.com"
+              required
+              autocomplete="email"
+            >
+            <div class="field-error-msg">Please enter a valid email address.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="feedback" class="form-label">Your Feedback</label>
+            <textarea
+              id="feedback"
+              name="feedback"
+              class="form-control"
+              rows="5"
+              placeholder="Share what you like, suggestions, or issues you encountered..."
+              required
+            ></textarea>
+            <div class="field-error-msg">Please enter your feedback comments.</div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
+            <span id="btnText">Submit Feedback</span>
+          </button>
+        </form>
+
+        <p id="status" style="display: none;"></p>
+
+        <div id="dashboardLinkContainer" style="display: none; margin-top: 1.25rem; text-align: center;">
+          <a href="/dashboard.html" class="btn btn-secondary btn-sm">View My Submitted Feedback</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
